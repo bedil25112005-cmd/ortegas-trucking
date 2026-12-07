@@ -1,4 +1,5 @@
 "use client";
+import "./platform.css";
 
 import { useMemo, useState, type FormEvent } from "react";
 

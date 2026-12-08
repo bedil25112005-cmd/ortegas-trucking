@@ -14,6 +14,30 @@ export const metadata: Metadata = {
   },
 };
 
+const organizationJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': `${siteUrl}/#organization`,
+  name: 'BENWAH INC',
+  legalName: 'BENWAH INC',
+  url: siteUrl,
+  logo: `${siteUrl}/favicon.svg`,
+  description: 'BENWAH INC is a Jacksonville, Florida trucking company with USDOT 3204064 and MC-1004973.',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '9838 OLD BAYMEADOWS RD #107',
+    addressLocality: 'Jacksonville',
+    addressRegion: 'FL',
+    postalCode: '32256',
+    addressCountry: 'US',
+  },
+  identifier: [
+    { '@type': 'PropertyValue', name: 'USDOT', value: '3204064' },
+    { '@type': 'PropertyValue', name: 'MC', value: '1004973' },
+  ],
+  areaServed: { '@type': 'Country', name: 'United States' },
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -21,7 +45,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="antialiased">{children}</body>
+      <body className="antialiased">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(organizationJsonLd)}} />
+        {children}
+      </body>
     </html>
   );
 }

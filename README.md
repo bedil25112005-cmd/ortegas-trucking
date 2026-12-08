@@ -1,17 +1,17 @@
 # BENWAH INC
 
-This is the BENWAH INC website currently deployed on the existing Vercel project and domain, www.ortegastrucking.online. The former website remains in Git history for rollback.
+This is the BENWAH INC website deployed on the Vercel project and primary domain, benwahinc.com. The former website remains in Git history for rollback.
 
 ## Architecture
 
 - Next.js frontend and server routes on Vercel.
-- BENWAH INC branding, buyer/seller inquiry flows, and private staff inbox.
+- BENWAH INC branding, buyer/seller inquiry flows, private staff inbox, and organization structured data.
 - Server-only authenticated proxy to the existing Sites/Cloudflare D1 backend. The backend remains private; its credential never goes into the browser or repository.
 - The existing staff access key continues to protect the inbox. No automated email or SMS delivery is enabled.
 
 ## Environment variables
 
-Configure DOMINANT_BACKEND_TOKEN as a sensitive server-only variable in Vercel for production and previews. SITE_URL is https://www.ortegastrucking.online. Local secrets belong in ignored .env.local. Never prefix the backend token with NEXT_PUBLIC_. Backend runtime PROXY_TOKEN verifies the forwarded client IP used for abuse protection.
+Configure DOMINANT_BACKEND_TOKEN as a sensitive server-only variable in Vercel for production and previews. SITE_URL is https://benwahinc.com. Local secrets belong in ignored .env.local. Never prefix the backend token with NEXT_PUBLIC_. Backend runtime PROXY_TOKEN verifies the forwarded client IP used for abuse protection.
 
 ## Development
 

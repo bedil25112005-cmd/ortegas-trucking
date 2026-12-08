@@ -1,4 +1,4 @@
-export const consentText = 'I am at least 18, agree to the Terms of Use, have read the Privacy Policy, and ask Dominant Trucking LLC to respond to this inquiry through my selected contact method. This is not consent to automated marketing.';
+export const consentText = 'I am at least 18, agree to the Terms of Use, have read the Privacy Policy, and ask BENWAH INC to respond to this inquiry through my selected contact method. This is not consent to automated marketing.';
 export const states = 'AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY'.split(' ');
 export function validateLead(raw: Record<string, unknown>) {
   const fields = ['kind','name','email','phone','state','channel','timeline','company','authorityAge','operation','price','insurance','experience','message','source'];

@@ -5,9 +5,9 @@ import { siteUrl } from '../lib/site-url';
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   alternates: {canonical:'/'},
-  title: { default: 'Buy & Sell Trucking Companies | Dominant Trucking LLC', template: '%s | Dominant Trucking LLC' },
-  description: 'Buy or sell a U.S. trucking company with Dominant Trucking LLC. Confidential buyer and seller inquiries and acquisition support.',
-  openGraph: { title: 'Your next chapter in trucking. Dominant Trucking LLC.', description: 'Buy or sell a U.S. trucking business. Start a confidential conversation.', type: 'website' },
+  title: { default: 'BENWAH INC | Trucking Company Services', template: '%s | BENWAH INC' },
+  description: 'BENWAH INC — USDOT 3204064, MC-1004973. Jacksonville, Florida trucking company services and private business inquiries.',
+  openGraph: { title: 'BENWAH INC | Jacksonville, Florida', description: 'BENWAH INC — USDOT 3204064 and MC-1004973. Contact our team through a private inquiry.', type: 'website' },
   icons: {
     icon: "/favicon.svg",
     shortcut: "/favicon.svg",

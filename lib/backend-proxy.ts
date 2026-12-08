@@ -8,7 +8,7 @@ export async function proxy(request:Request,path:'/api/leads'|'/api/admin'){
   try { sameHost=!!origin && new URL(origin).host===request.headers.get('host') && ['http:','https:'].includes(new URL(origin).protocol); } catch {}
   if(request.method!=='GET'&&!sameHost)return Response.json({error:'Please submit from this website.'},{status:403,headers:noStore});
   const token=process.env.DOMINANT_BACKEND_TOKEN;
-  if(!token)return Response.json({error:'Inquiry service is not configured. Please call or text (267) 571-6109.'},{status:503,headers:noStore});
+  if(!token)return Response.json({error:'Inquiry service is not configured. Please use the BENWAH INC inquiry form.'},{status:503,headers:noStore});
   let body:string|undefined;
   if(!['GET','HEAD','DELETE'].includes(request.method)){
     if(!request.headers.get('content-type')?.includes('application/json'))return new Response(null,{status:415,headers:noStore});
@@ -27,9 +27,9 @@ export async function proxy(request:Request,path:'/api/leads'|'/api/admin'){
   if(path==='/api/admin'&&url.searchParams.has('id'))target.searchParams.set('id',url.searchParams.get('id')!);
   try{
     const response=await fetch(target,{method:request.method,headers,body,cache:'no-store',redirect:'manual',signal:AbortSignal.timeout(20000)});
-    if(!response.headers.get('content-type')?.includes('application/json'))return Response.json({error:'Inquiry service is temporarily unavailable. Please call (267) 571-6109.'},{status:503,headers:noStore});
+    if(!response.headers.get('content-type')?.includes('application/json'))return Response.json({error:'Inquiry service is temporarily unavailable. Please use the BENWAH INC inquiry form.'},{status:503,headers:noStore});
     const replyHeaders=new Headers({...noStore,'Content-Type':'application/json'});
     const session=response.headers.get('set-cookie');if(session&&path==='/api/admin'&&session.startsWith('dominant_admin='))replyHeaders.set('Set-Cookie',session);
     return new Response(await response.text(),{status:response.status,headers:replyHeaders});
-  }catch{return Response.json({error:'We could not reach the inquiry service. Please call or text (267) 571-6109.'},{status:503,headers:noStore});}
+  }catch{return Response.json({error:'We could not reach the inquiry service. Please use the BENWAH INC inquiry form.'},{status:503,headers:noStore});}
 }

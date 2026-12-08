@@ -1,11 +1,11 @@
-# Dominant Trucking LLC
+# BENWAH INC
 
-This replaces the former Ortega's Trucking website on the existing Vercel project and domain, www.ortegastrucking.online. The former website remains in Git history for rollback.
+This is the BENWAH INC website currently deployed on the existing Vercel project and domain, www.ortegastrucking.online. The former website remains in Git history for rollback.
 
 ## Architecture
 
 - Next.js frontend and server routes on Vercel.
-- Original Dominant website content, new truck image, buyer/seller inquiry flows, and private staff inbox.
+- BENWAH INC branding, buyer/seller inquiry flows, and private staff inbox.
 - Server-only authenticated proxy to the existing Sites/Cloudflare D1 backend. The backend remains private; its credential never goes into the browser or repository.
 - The existing staff access key continues to protect the inbox. No automated email or SMS delivery is enabled.
 
